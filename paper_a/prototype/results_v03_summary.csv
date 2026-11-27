@@ -1,0 +1,5 @@
+co2_cap_pct_of_gas_only,no_H2_turbine_LCOE,blend30vol_LCOE,blend50vol_LCOE,blend100_LCOE,notes
+25,63.33,63.84,63.84,63.84,"No hydrogen used at 25% even when unlimited; 50% case equals 100% case by construction (blend-limited set contains the same optimum). Difference = 5% turbine premium."
+10,97.63,96.59,95.32,91.01,"100%: no fuel cell built; turbine burns 54.9 GWh H2"
+5,117.36,116.74,115.71,105.98,"100%: no fuel cell built; turbine burns 77.1 GWh H2"
+0,154.53,154.53,154.53,135.77,"Blend-limited turbines cannot run without natural gas, so 0% equals the fuel-cell design. 100%: 96.6 MW turbine, no fuel cell, battery 55 MWh"
