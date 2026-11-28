@@ -55,7 +55,7 @@ both equal to v0.3.
 `runs_v04.jsonl`: 16 full v0.4 runs, plus 8 runs with `--minload 0 --start-cost 0` (battery change only).
 `results_v04_summary.csv`: v0.3 against v0.4 by CO2 cap and turbine option, with the change split into the
 battery part and the minimum-load-and-start part, plus capacities, battery hours, starts, and hours at minimum load.
-Every run passed the post-solve checks (no hour with battery charging and discharging together; balance residual below 1e-10 MW).
+Every run passed the post-solve checks (no hour with battery charging and discharging together; balance residual at most 1.2e-9 MW).
 
 ### Integer test (PA-D11)
 `python paperA_v04_integer_test.py --label b100 --beta 1.0 --cap 0.10 --out integer_test_v04.jsonl`
