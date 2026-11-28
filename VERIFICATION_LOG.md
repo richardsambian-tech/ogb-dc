@@ -21,3 +21,11 @@ using only committed lockfiles and `data/frozen`. Claude drafts code and tests; 
 - Post-solve check: zero hours with simultaneous battery charge and discharge in all
   six v0.4 runs (reviewer R2-15).
 - Not yet verified: MATLAB cross-check of v0.3/v0.4; wind CF net vs gross (input R3).
+
+## 2026-11-27: Paper A v0.4 replaced (supersedes the 49bcc80 entry above)
+- v0.4 is now the Project version: start cost escalated to 2025$ (77.49 USD/MW),
+  battery fixed O&M split between energy and power, N+1 with battery credit 0.
+- Regression: 91.01 (H2 turbine) and 97.63 (no H2 turbine) at the 10% cap, equal to v0.3.
+- 35 runs (24 sweep, 2 regression, 9 integer test): no simultaneous battery charge and
+  discharge; max balance residual 1.2e-9 MW.
+- Integer test: whole-unit commitment adds 0.7-2.9% to LCOE in 3 cases.

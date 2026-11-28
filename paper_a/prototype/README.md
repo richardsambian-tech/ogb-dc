@@ -33,11 +33,51 @@ Blend limits by volume -> energy share: 30% -> 0.1145, 50% -> 0.2318, 100% -> 1.
 The no-H2-turbine and 30% results were produced with the identical script in an earlier session;
 the noH2T regression at the 10% cap reproduced v0.2 exactly (97.63).
 
-## v0.4 (battery power/energy split, CCGT minimum load, N+1 switch)
-`paperA_proto_v04.py <label> <beta> <premium> <co2_cap_frac> [minload=0.2] [startcost=55] [reserve=0] [--regress]`
-- Battery: power $372/kW and energy $241/kWh (Cole et al. 2025); duration 2-10 h; fixed O&M on energy.
-- CCGT: linear relaxation of unit commitment, 20% minimum load of committed capacity, start cost
-  $55 per MW started (NREL 2012 warm start, 2011$, not yet escalated).
-- N+1 reserve (off by default): P_GT/2 + P_FC + P_B >= L (two equal turbine units).
-- `--regress` sets min load 0, start cost 0 and a 4-h battery; reproduces v0.3 (97.63 at the 10% cap).
-Results: runs_v04.jsonl and results_v04_summary.csv.
+## v0.4 (battery duration, CCGT minimum load and starts, N+1 switch)
+`paperA_proto_v04.py`, decisions of 27 Nov 2026 (PA-D11, PA-D13, PA-D14 in `PaperA_Input_Assumptions_v0.4.xlsx`).
+
+Base case: `python paperA_proto_v04.py --label b100 --beta 1.0 --cap 0.10 --out runs_v04.jsonl`
+No hydrogen turbine: add `--no-h2-turbine` (the 5% turbine premium is then set to 0, as in v0.3).
+
+| Change | Default | Switch back to v0.3 |
+|---|---|---|
+| Battery power (MW) and energy (MWh) are separate variables: 241 $/kWh + 372 $/kW (4 h = 334 $/kWh); duration free between 2 and 10 h | `--dur-min 2 --dur-max 10` | `--dur-min 4 --dur-max 4` |
+| CCGT minimum load as a share of committed capacity, with a cost per MW started (linear relaxation of unit commitment) | `--minload 0.20`, `--start-cost 77.49` (55 $/MW, 2011$, in 2025$) | `--minload 0 --start-cost 0` |
+| N+1 firm-capacity reserve: CCGT + fuel cell + credit x battery power >= load + 50 MW | `--reserve off` | (off) |
+
+The N+1 switch (`--reserve n1`, `--batt-credit`) is written but not yet run or tested. Start fuel is not included.
+
+### Regression (v0.3 switches)
+`regression_v04.jsonl`: 100% H2 turbine at the 10% cap gives 91.01 $/MWh and no H2 turbine gives 97.63 $/MWh,
+both equal to v0.3.
+
+### Results
+`runs_v04.jsonl`: 16 full v0.4 runs, plus 8 runs with `--minload 0 --start-cost 0` (battery change only).
+`results_v04_summary.csv`: v0.3 against v0.4 by CO2 cap and turbine option, with the change split into the
+battery part and the minimum-load-and-start part, plus capacities, battery hours, starts, and hours at minimum load.
+Every run passed the post-solve checks (no hour with battery charging and discharging together; balance residual below 1e-10 MW).
+
+### Integer test (PA-D11)
+`python paperA_v04_integer_test.py --label b100 --beta 1.0 --cap 0.10 --out integer_test_v04.jsonl`
+Plant fixed at 2 x 50 MW. The relaxed LP gives a lower bound; two rounded whole-unit schedules, each re-optimized,
+give upper bounds. The whole-unit optimum lies between them.
+
+| Case | Lower bound | Best upper bound | Gap |
+|---|---|---|---|
+| 100% H2 turbine, 10% cap | 93.02 | 94.29 | 1.4% |
+| 100% H2 turbine, 0% cap | 137.36 | 138.28 | 0.7% |
+| No H2 turbine, 25% cap | 65.23 | 67.10 | 2.9% |
+
+The upper bounds come from simple rounding rules, not a full integer solve, so the true gap may be smaller.
+
+### Sources for the new inputs (to be page-checked; status OPEN in the workbook)
+- Battery cost split: Cole et al. 2025, Cost Projections for Utility-Scale Battery Storage: 2025 Update, https://docs.nlr.gov/docs/fy25osti/93281.pdf
+- Start cost: Kumar et al. 2012, Power Plant Cycling Costs (NREL/Intertek APTECH), https://docs.nrel.gov/docs/fy12osti/55433.pdf
+- Minimum load: Agora Energiewende 2017, Flexibility in thermal power plants, https://www.agora-energiewende.de/fileadmin/Projekte/2017/Flexibility_in_thermal_plants/115_flexibility-report-WEB.pdf ; EPA 2024 efficient-generation TSD, https://www.epa.gov/system/files/documents/2024-04/tsd-efficient-generation-combustion-turbine-egus-april-2024.pdf
+- Deflator: BEA GDP implicit price deflator (FRED A191RD3A086NBEA), https://fred.stlouisfed.org/data/A191RD3A086NBEA.txt
+
+`Paper-A-Model-Formulation-v0.4.docx`: formulation document for this version (battery power variable and duration
+limits in C3, commitment, minimum load and starts in C7, reserve switch in C10, start cost in the objective,
+integer-test table in Section 8). `Paper-A-Model-Formulation-v0.3.docx` is kept for reference.
+
+Not yet updated to v0.4: the MATLAB cross-check. The N+1 reserve switch has not been run.
