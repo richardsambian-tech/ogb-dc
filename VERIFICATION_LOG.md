@@ -14,3 +14,10 @@ using only committed lockfiles and `data/frozen`. Claude drafts code and tests; 
 - v0.3: H2-capable CCGT. With H2 firing disabled, reproduces v0.2 at the
   10% cap (97.63). Results in paper_a/prototype/results_v03_summary.csv.
 - Not yet verified: MATLAB cross-check of v0.3; wind CF net vs gross (input R3).
+
+## 2026-11-27: Paper A v0.4 (commit 49bcc80)
+- Regression: with min load 0, start cost 0 and a 4-h battery, v0.4 reproduces v0.3
+  at the 10% CO2 cap (97.63 USD/MWh, identical capacities).
+- Post-solve check: zero hours with simultaneous battery charge and discharge in all
+  six v0.4 runs (reviewer R2-15).
+- Not yet verified: MATLAB cross-check of v0.3/v0.4; wind CF net vs gross (input R3).
