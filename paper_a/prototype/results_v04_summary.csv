@@ -1,0 +1,7 @@
+case,co2_cap_pct,reserve_N+1,LCOE_v03,LCOE_v04,Batt_MW,Batt_MWh,Batt_hours,FC_MW,CCGT_MW,MW_started,notes
+regression_noH2T,10,off,97.63,97.63,39.3,157.1,4.00,22.2,70.2,0,"v0.4 with min load 0, start cost 0, 4-h battery: reproduces v0.3 exactly"
+fuel_cell_path,10,off,97.63,98.04,37.1,182.6,4.93,21.4,69.9,7697,"Turbine cannot burn H2"
+H2_turbine_100pct,10,off,91.01,92.26,10.9,40.0,3.66,0,97.5,18153,"Advantage over fuel cell: 5.78 USD/MWh"
+H2_turbine_100pct_N+1,10,on,,93.61,52.7,105.3,2.00,0,94.7,11766,"Reserve met by battery power + half the turbine; +1.35 USD/MWh"
+fuel_cell_path,0,off,154.53,153.92,40.7,292.5,7.18,86.3,0,0,"No turbine; cheaper than v0.3 because battery duration is free"
+H2_turbine_100pct,0,off,135.77,136.63,19.2,82.1,4.26,0,95.4,10781,"Advantage over fuel cell: 17.29 USD/MWh"
